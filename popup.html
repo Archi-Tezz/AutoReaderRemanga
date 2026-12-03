@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      width: 350px;
+      margin: 0;
+      padding: 16px;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: #f1f5f9;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.24), transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(168, 85, 247, 0.28), transparent 50%),
+        #070b14;
+    }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .logo {
+      font-size: 16px; font-weight: 700;
+      background: linear-gradient(90deg, #38bdf8, #c084fc);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .pill {
+      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: rgba(168, 85, 247, 0.2); border: 1px solid rgba(192, 132, 252, 0.45); color: #e9d5ff;
+    }
+    .modes {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;
+      background: rgba(15, 23, 42, 0.6); padding: 5px; border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .mode-btn {
+      background: transparent; border: 1px solid transparent; color: #94a3b8;
+      padding: 8px; border-radius: 9px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.45), rgba(56, 189, 248, 0.35));
+      border-color: rgba(192, 132, 252, 0.65); color: #fff;
+    }
+    .glass {
+      background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 13px;
+      padding: 11px 13px; margin-bottom: 11px;
+    }
+    .row { display: flex; gap: 8px; margin-bottom: 8px; }
+    .row:last-child { margin-bottom: 0; }
+    .row > div { flex: 1; }
+    .badge { font-size: 11px; color: #94a3b8; display: block; margin-bottom: 4px; }
+    input, select {
+      width: 100%; background: rgba(7, 11, 20, 0.7); border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff; padding: 6px 8px; border-radius: 8px; font-size: 12px;
+    }
+    .stats-mini {
+      display: flex; justify-content: space-between; font-size: 12px; color: #cbd5e1;
+      margin-bottom: 10px; padding: 8px 12px; border-radius: 10px;
+      background: rgba(7, 11, 20, 0.55); border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .btn {
+      width: 100%; padding: 10px; border-radius: 11px; font-weight: 600;
+      cursor: pointer; font-size: 13px; border: 1px solid rgba(255, 255, 255, 0.18); color: #fff;
+    }
+    .btn-start { background: linear-gradient(135deg, #0ea5e9, #8b5cf6); margin-bottom: 7px; }
+    .btn-stop { background: linear-gradient(135deg, #e11d48, #f97316); margin-bottom: 7px; }
+    .btn-dash { background: rgba(255, 255, 255, 0.07); }
+    .credit { text-align: center; font-size: 10.5px; color: #64748b; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="logo">ReManga Glass Pro</span>
+    <span class="pill" id="statusPill">Ожидание</span>
+  </div>
+
+  <div class="modes">
+    <button class="mode-btn" data-mode="ultra">⚡ ULTRA (1x)</button>
+    <button class="mode-btn active" data-mode="mega">🚀 MEGA (Nx)</button>
+  </div>
+
+  <div class="glass">
+    <div class="row">
+      <div id="threadsBox">
+        <span class="badge">Потоков (манхв сразу):</span>
+        <input type="number" id="megaThreads" min="2" max="24" value="3" />
+      </div>
+      <div>
+        <span class="badge">Задержка (мс):</span>
+        <input type="number" id="delayMs" step="50" min="150" value="450" />
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <span class="badge">Шанс закладки (%):</span>
+        <input type="number" id="bookmarkChance" min="0" max="100" value="45" />
+      </div>
+      <div>
+        <span class="badge">Лимит глав/день:</span>
+        <input type="number" id="dailyLimit" min="1" value="3000" />
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-mini">
+    <span>Сессия: <b id="sRead" style="color:#38bdf8;">0</b></span>
+    <span>Всего: <b id="tRead">0</b></span>
+    <span>Лайков: <b id="tLikes" style="color:#fb7185;">0</b></span>
+  </div>
+
+  <button class="btn btn-start" id="toggleBtn">Запустить MEGA чтение</button>
+  <button class="btn btn-dash" id="openDashBtn">Открыть Command Center ↗</button>
+  <div class="credit">Created by NeverMoreTeam</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

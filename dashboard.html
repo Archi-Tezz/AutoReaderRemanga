@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>ReManga Glass Pro — Command Center by NeverMoreTeam</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 24px 36px; min-height: 100vh; color: #f1f5f9;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 10% 12%, rgba(56, 189, 248, 0.16), transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.2), transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(99, 102, 241, 0.14), transparent 50%),
+        #060913;
+    }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    h1 {
+      margin: 0; font-size: 23px; font-weight: 700;
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .sub { font-size: 12px; color: #94a3b8; margin-top: 3px; }
+    .top-actions { display: flex; gap: 9px; }
+
+    .glass {
+      background: rgba(15, 23, 42, 0.56); backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 18px;
+      padding: 18px 20px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 18px; }
+    .kpi-label { font-size: 12px; color: #94a3b8; }
+    .kpi-val { font-size: 25px; font-weight: 700; margin-top: 6px; }
+
+    .layout { display: grid; grid-template-columns: 360px 1fr; gap: 18px; align-items: start; }
+    .right-col { display: flex; flex-direction: column; gap: 18px; }
+
+    h3 { margin: 0 0 12px; font-size: 14px; color: #93c5fd; text-transform: uppercase; letter-spacing: 0.5px; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 11.5px; color: #94a3b8; margin-bottom: 4px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    input, select, textarea {
+      width: 100%; background: rgba(7, 11, 20, 0.72); border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #f8fafc; padding: 8px 10px; border-radius: 9px; font-size: 12.5px; font-family: inherit;
+    }
+    textarea { min-height: 60px; resize: vertical; }
+
+    button {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18); padding: 8px 14px;
+      border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 12.5px;
+    }
+    button:hover { filter: brightness(1.08); }
+    button.sec { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.12); }
+    button.danger { background: rgba(244, 63, 94, 0.2); border-color: rgba(244, 63, 94, 0.45); color: #fda4af; }
+    button.mega-start { width: 100%; padding: 12px; font-size: 14px; background: linear-gradient(135deg, #8b5cf6, #0ea5e9); margin-top: 6px; }
+    button.mega-stop { width: 100%; padding: 12px; font-size: 14px; background: linear-gradient(135deg, #e11d48, #f97316); margin-top: 6px; }
+
+    /* Карточки активных потоков MEGA */
+    .workers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 12px; }
+    .worker-card {
+      display: flex; align-items: center; gap: 12px; padding: 10px;
+      background: rgba(7, 11, 20, 0.65); border: 1px solid rgba(139, 92, 246, 0.35); border-radius: 12px;
+    }
+    .worker-card img { width: 42px; height: 60px; object-fit: cover; border-radius: 7px; background: #1e293b; }
+    .worker-badge { font-size: 10.5px; font-weight: 700; color: #c084fc; }
+    .worker-title { font-size: 13px; font-weight: 600; margin: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px; }
+    .worker-ch { font-size: 11.5px; color: #38bdf8; }
+
+    /* Встроенный терминал логов */
+    .log-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .log-filters { display: flex; gap: 6px; }
+    .filter-btn {
+      padding: 4px 10px; font-size: 11px; border-radius: 7px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #94a3b8;
+    }
+    .filter-btn.active { background: rgba(56, 189, 248, 0.25); border-color: #38bdf8; color: #fff; }
+    .log-box {
+      height: 290px; overflow-y: auto; font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 12px; display: flex; flex-direction: column; gap: 5px;
+      background: rgba(4, 7, 14, 0.75); padding: 10px; border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .log-item { padding: 5px 9px; border-radius: 6px; background: rgba(15, 23, 42, 0.55); line-height: 1.35; }
+    .log-read { border-left: 3px solid #38bdf8; }
+    .log-bookmark { border-left: 3px solid #c084fc; color: #f3e8ff; }
+    .log-warn { border-left: 3px solid #fb7185; color: #fecdd3; }
+    .log-info { border-left: 3px solid #818cf8; color: #e2e8f0; }
+
+    /* Список прочитанных манхв */
+    .completed-list { max-height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+    .comp-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 8px 12px; background: rgba(7, 11, 20, 0.55); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 11px;
+    }
+    .comp-left { display: flex; align-items: center; gap: 10px; }
+    .comp-left img { width: 32px; height: 46px; object-fit: cover; border-radius: 6px; background: #1e293b; }
+    .comp-meta { font-size: 11.5px; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <h1>ReManga Glass Pro — Command Center</h1>
+      <div class="sub">Многопоточное чтение ULTRA / MEGA, автозакладки и лог-терминал • Created by NeverMoreTeam</div>
+    </div>
+    <div class="top-actions">
+      <button class="danger" id="resetStatsBtn">Сброс статистики</button>
+      <button class="sec" id="clearVisitedBtn">Сбросить пройденные</button>
+      <button class="sec" id="exportCsvBtn">CSV</button>
+      <button id="refreshBtn">Профиль</button>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="glass"><div class="kpi-label">Прочитано глав</div><div class="kpi-val" id="totalRead">0</div></div>
+    <div class="glass"><div class="kpi-label">Поставлено лайков</div><div class="kpi-val" id="totalLikes" style="color:#fb7185;">0</div></div>
+    <div class="glass"><div class="kpi-label">Добавлено в закладки</div><div class="kpi-val" id="totalBookmarks" style="color:#c084fc;">0</div></div>
+    <div class="glass"><div class="kpi-label">Пройдено манхв</div><div class="kpi-val" id="visitedCount" style="color:#38bdf8;">0</div></div>
+    <div class="glass"><div class="kpi-label">Аккаунт</div><div class="kpi-val" id="uName" style="font-size:16px;">—</div></div>
+  </div>
+
+  <div class="layout">
+    <!-- Левая колонка: Пульт управления -->
+    <div class="glass">
+      <h3>Панель управления</h3>
+
+      <div class="field">
+        <label>Режим движка:</label>
+        <select id="modeSelect">
+          <option value="mega">🚀 MEGA — несколько манхв параллельно</option>
+          <option value="ultra">⚡ ULTRA — 1 манхва по очереди</option>
+        </select>
+      </div>
+
+      <div class="row2 field">
+        <div>
+          <label>Потоков в MEGA (2–24):</label>
+          <input type="number" id="megaThreads" min="2" max="24" value="3" />
+        </div>
+        <div>
+          <label>Задержка глав (мс):</label>
+          <input type="number" id="delayMs" step="50" min="150" value="450" />
+        </div>
+      </div>
+
+      <div class="row2 field">
+        <div>
+          <label>Алгоритм лайков:</label>
+          <select id="likeMode">
+            <option value="all">Все подряд (100%)</option>
+            <option value="streak" selected>Сериями с пропусками</option>
+            <option value="chance">Случайный шанс (%)</option>
+            <option value="off">Выключить</option>
+          </select>
+        </div>
+        <div>
+          <label>Суточный лимит глав:</label>
+          <input type="number" id="dailyLimit" min="1" value="3000" />
+        </div>
+      </div>
+
+      <div class="row2 field">
+        <div>
+          <label>Шанс закладки (%):</label>
+          <input type="number" id="bookmarkChance" min="0" max="100" value="45" />
+        </div>
+        <div>
+          <label>Статус после прочтения:</label>
+          <select id="bookmarkFinishType">
+            <option value="3">✅ Прочитано</option>
+            <option value="7">❤️ Любимое</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Очередь манхв (ссылки или слаги, по 1 на строку):</label>
+        <textarea id="customQueueInput" placeholder="https://remanga.org/manga/..."></textarea>
+      </div>
+
+      <button class="sec" id="saveCfgBtn" style="width:100%; margin-bottom:6px;">Сохранить настройки</button>
+      <button class="mega-start" id="mainToggleBtn">Запустить</button>
+    </div>
+
+    <!-- Правая колонка: Активные потоки, Лог-терминал и Прочитанные манхвы -->
+    <div class="right-col">
+      <div class="glass">
+        <h3>Активные потоки чтения (Live)</h3>
+        <div class="workers-grid" id="workersGrid">
+          <div style="color:#64748b; font-size:13px;">Потоки остановлены. Нажми «Запустить» слева.</div>
+        </div>
+      </div>
+
+      <div class="glass">
+        <div class="log-header">
+          <h3 style="margin:0;">Живые логи работы</h3>
+          <div class="log-filters">
+            <button class="filter-btn active" data-filter="all">Все</button>
+            <button class="filter-btn" data-filter="read">Чтение</button>
+            <button class="filter-btn" data-filter="bookmark">Закладки</button>
+            <button class="filter-btn" data-filter="warn">Ошибки</button>
+            <button class="filter-btn" id="clearLogsBtn">Очистить</button>
+          </div>
+        </div>
+        <div class="log-box" id="logBox"></div>
+      </div>
+
+      <div class="glass">
+        <h3>Прочитанные манхвы и закладки</h3>
+        <div class="completed-list" id="completedList">
+          <div style="color:#64748b; font-size:13px;">Здесь появятся завершённые манхвы с обложками, счётчиком глав и статусом закладки.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

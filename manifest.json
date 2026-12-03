@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "ReManga Pro — NeverMore Edition",
+  "short_name": "RM Pro",
+  "version": "5.0.0",
+  "author": "NeverMoreTeam",
+  "description": "Private ULTRA & MEGA multi-thread auto-reader, smart bookmarks & Command Dashboard by NeverMoreTeam.",
+  "icons": {
+    "16": "icon_16.png",
+    "48": "icon_48.png",
+    "128": "icon_128.png"
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "https://remanga.org/*",
+    "https://api.remanga.org/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ReManga Pro — NeverMoreTeam",
+    "default_icon": {
+      "16": "icon_16.png",
+      "48": "icon_48.png",
+      "128": "icon_128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://remanga.org/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
